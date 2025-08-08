@@ -1,73 +1,101 @@
-# Welcome to your Lovable project
 
-## Project info
 
-**URL**: https://lovable.dev/projects/37ceeda1-3222-4022-89ad-d09d592e47d3
+Release Fix Log
 
-## How can I edit this code?
+### 1. Interface Field Omission
+**File**: lead-store.ts  
+**Severity**: Critical  
+**Status**: Fixed  
+#### Problem
+The `industry` property was missing from the Lead interface, leading to unrecorded values.  
+#### Root Cause
+Schema and interface definitions were not aligned.  
+#### Fix
+Added `industry` field to Lead interface definition.  
+#### Impact
+1. Prevents silent data loss  
+2. Improves type safety  
 
-There are several ways of editing your application.
+### 2. ncorrect Array Reference in AI Module -
+**File**: send-confirmation/index.ts (line 47)  
+**Severity**: Critical  
+**Status**: Fixed  
+#### Problem
+The AI response retrieval used `choices[1]` instead of the intended `choices[0]`.  
+#### Root Cause
+Incorrect expectation of array structure returned by the API.  
+#### Fix
+Updated index to `[0]` to fetch the correct AI message.  
+#### Impact
+1. Correct AI-generated message displayed  
+2. Eliminated fallback message use  
 
-**Use Lovable**
+### 3. Store-State Sync Failure
+**File**: LeadCaptureForm.tsx  
+**Severity**: Critical  
+**Status**: Fixed  
+#### Problem
+Component mixed local state management with Zustand store updates, causing data mismatches.  
+#### Root Cause
+Inconsistent adherence to centralized state update logic.  
+#### Fix
+Refactored to exclusively call the store’s `addLead` method for updates.  
+#### Impact
+1. Consistent state across UI  
+2. Accurate real-time tracking  
+### 4. Repeated Confirmation Email Issue
+**File**: LeadCaptureForm.tsx (lines 28–65)  
+**Severity**: Critical  
+**Status**: Fixed  
+#### Problem
+The confirmation email handler was executed twice — once between lines 28–44 and again at lines 48–64 — sending users duplicate confirmation emails.  
+#### Root Cause
+Lack of execution guard or state-based check before invoking the handler.  
+#### Fix
+Removed the redundant call and ensured a single execution per submission cycle.  
+#### Impact
+✔ Only one confirmation email is sent per submission  
+✔ No duplication in CRM entries  
+✔ Improved workflow consistency  
 
-Simply visit the [Lovable Project](https://lovable.dev/projects/37ceeda1-3222-4022-89ad-d09d592e47d3) and start prompting.
+### 5. Data Not Written to Database
+**File**: LeadCaptureForm.tsx  
+**Severity**: Major  
+**Status**: Fixed  
+#### Problem
+Form submissions updated local state but failed to persist data to Supabase.  
+#### Root Cause
+Omission of backend insertion logic post-submission.  
+#### Fix
+Integrated Supabase `insert` call after validation success.  
+#### Impact
+1. Leads now stored in backend  
+2. Data survives reloads and navigation  
 
-Changes made via Lovable will be committed automatically to this repo.
+### 6. Router Future Flag Deprecations
+**File**: package.json / Router config  
+**Severity**: Minor  
+**Status**: Fixed  
+#### Problem
+Console displayed warnings about missing v7 future flags (`startTransition`, `relativeSplatPath`).  
+#### Root Cause
+Router configuration not updated for latest future settings.  
+#### Fix
+Added the required flags in configuration.  
+#### Impact
+1. Cleaner console logs  
+2. Forward compatibility with router updates  
 
-**Use your preferred IDE**
-
-If you want to work locally using your own IDE, you can clone this repo and push changes. Pushed changes will also be reflected in Lovable.
-
-The only requirement is having Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
-
-Follow these steps:
-
-```sh
-# Step 1: Clone the repository using the project's Git URL.
-git clone <YOUR_GIT_URL>
-
-# Step 2: Navigate to the project directory.
-cd <YOUR_PROJECT_NAME>
-
-# Step 3: Install the necessary dependencies.
-npm i
-
-# Step 4: Start the development server with auto-reloading and an instant preview.
-npm run dev
-```
-
-**Edit a file directly in GitHub**
-
-- Navigate to the desired file(s).
-- Click the "Edit" button (pencil icon) at the top right of the file view.
-- Make your changes and commit the changes.
-
-**Use GitHub Codespaces**
-
-- Navigate to the main page of your repository.
-- Click on the "Code" button (green button) near the top right.
-- Select the "Codespaces" tab.
-- Click on "New codespace" to launch a new Codespace environment.
-- Edit files directly within the Codespace and commit and push your changes once you're done.
-
-## What technologies are used for this project?
-
-This project is built with:
-
-- Vite
-- TypeScript
-- React
-- shadcn-ui
-- Tailwind CSS
-
-## How can I deploy this project?
-
-Simply open [Lovable](https://lovable.dev/projects/37ceeda1-3222-4022-89ad-d09d592e47d3) and click on Share -> Publish.
-
-## Can I connect a custom domain to my Lovable project?
-
-Yes, you can!
-
-To connect a domain, navigate to Project > Settings > Domains and click Connect Domain.
-
-Read more here: [Setting up a custom domain](https://docs.lovable.dev/tips-tricks/custom-domain#step-by-step-guide)
+### 7. Obsolete useEffect Block
+**File**: LeadCaptureForm.tsx (lines 15–18)  
+**Severity**: Minor  
+**Status**: Fixed  
+#### Problem
+A leftover `useEffect` block reset form submission state on mount without necessity.  
+#### Root Cause
+Code remained after earlier design changes.  
+#### Fix
+Removed unused effect to streamline lifecycle.  
+#### Impact
+1. Fewer unnecessary renders  
+2. Cleaner component code  
